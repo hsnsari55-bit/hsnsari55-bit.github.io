@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MimariX — AI-Assisted 2D CAD to 3D BIM & Visualization Engine</title>
+  <meta name="description" content="MimariX converts unstructured 2D AutoCAD (.dwg/.dxf) blueprints into inspection-ready 3D BIM models, sloped terrain scenes, quantity schedules, and photorealistic renders in minutes." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #192234;
+      --border: #25324a;
+      --text: #eef2f7;
+      --muted: #9aa7bd;
+      --accent: #3b82f6;
+      --accent-2: #14b8a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.9);
+      position: sticky; top: 0; backdrop-filter: blur(10px); z-index: 10;
+    }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.02em; display: flex; align-items: center; gap: 10px; }
+    .brand span.badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35);
+    }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 8px;
+      font-weight: 600; text-decoration: none; font-size: 0.95rem; transition: 0.2s;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .eyebrow {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(20,184,166,0.12); color: #2dd4bf; border: 1px solid rgba(20,184,166,0.3);
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.15;
+      font-weight: 800; max-width: 860px; margin: 0 auto 20px;
+    }
+    .hero p {
+      font-size: 1.12rem; color: var(--muted); max-width: 720px; margin: 0 auto 30px;
+    }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .showcase {
+      margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .shot {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; text-align: left;
+    }
+    .shot img { width: 100%; height: 280px; object-fit: cover; display: block; }
+    .shot .cap { padding: 14px 18px; font-size: 0.9rem; color: var(--muted); }
+    .shot .cap strong { color: var(--text); display: block; margin-bottom: 3px; }
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.85rem; margin-bottom: 12px; }
+    .sub { color: var(--muted); margin-bottom: 34px; max-width: 680px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 0.95rem; color: var(--muted); }
+    .formats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .pill {
+      padding: 6px 12px; border-radius: 6px; background: var(--surface-2);
+      border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; color: #cbd5e1;
+    }
+    .contact-box {
+      background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(20,184,166,0.08));
+      border: 1px solid var(--border); border-radius: 16px; padding: 36px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">MimariX <span class="badge">CAD-to-3D BIM</span></div>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#pipeline">Architecture</a>
+          <a href="#early-access">Early Access</a>
+          <a href="#contact" class="btn btn-primary">Contact Team</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top: none;">
+      <div class="eyebrow">Built for Architects, Civil Engineers & Permitting Teams</div>
+      <h1>From Unstructured 2D CAD Blueprints to Inspection-Ready 3D BIM in Minutes</h1>
+      <p>
+        MimariX parses multi-story AutoCAD (.dwg / .dxf) floor plans, site elevations, and sections into deterministic topological 3D geometry—complete with pitched roofs, sloped streets, furnished interiors, quantity schedules, and photorealistic Cycles/WebGL renders.
+      </p>
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary">Request Early Access</a>
+        <a href="#pipeline" class="btn btn-ghost">Explore Technical Stack</a>
+      </div>
+
+      <div class="showcase">
+        <div class="shot">
+          <img src="assets/exterior.png" alt="MimariX automated multi-story 3D exterior render with sloped street terrain" />
+          <div class="cap">
+            <strong>Automated Exterior &amp; Sloped Terrain Synthesis</strong>
+            Multi-street road grades, subasman plinths, PBR facade cladding, and pitched hip roofs generated directly from 2D CAD sheets.
+          </div>
+        </div>
+        <div class="shot">
+          <img src="assets/cutaway.png" alt="MimariX axonometric 3D interior cutaway with rooms and structural stairs" />
+          <div class="cap">
+            <strong>Axonometric Cutaway &amp; 3D Room Furnishing</strong>
+            Semantic door/window matching, structural staircases, wet-zone fixtures, and living area interiors verified by automated geometry auditing.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Why Architectural Offices Use MimariX</h2>
+      <p class="sub">Stop rebuilding 2D permitting drawings manually in 3D software before every client or municipality review.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Deterministic Topology Engine</h3>
+          <p>Heals CAD gaps, snaps wall graphs, classifies columns, shafts, terraces, ramps, and semantic door/window schedules across all building levels.</p>
+        </div>
+        <div class="card">
+          <h3>Real-World Site &amp; Roof Reading</h3>
+          <p>Extracts site elevation benchmarks and section slopes to grade multi-street pavements, garages, gutters, and non-convex pitched roofs accurately.</p>
+        </div>
+        <div class="card">
+          <h3>Closed-Loop AI Visual Audit</h3>
+          <p>Automated geometry invariants combined with multimodal AI inspection catch wall-roof gaps, misplaced railings, and UV scale issues before export.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>Production-Ready Multi-Format Exports</h2>
+      <p class="sub">Every build produces clean architectural deliverables ready for downstream BIM, visualization, and engineering tools.</p>
+      <div class="card">
+        <h3>Supported Inputs &amp; Deliverables</h3>
+        <p>Upload native <code>.dwg</code> or <code>.dxf</code> project packages and receive unified 3D scenes, orthographic elevation views, and Excel-ready Turkish/English door &amp; area quantity takeoffs.</p>
+        <div class="formats">
+          <span class="pill">OpenBIM .IFC (IFC4)</span>
+          <span class="pill">WebGL .GLB</span>
+          <span class="pill">Blender .BLEND</span>
+          <span class="pill">3ds Max .FBX + MaxScript</span>
+          <span class="pill">SketchUp .DAE / .OBJ</span>
+          <span class="pill">Layered 3D .DXF</span>
+          <span class="pill">Quantity CSV</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="early-access">
+      <h2>Early Access &amp; Roadmap</h2>
+      <p class="sub">Currently validated on multi-story residential and commercial permitting blueprints in Turkey. Expanding into a cloud SaaS &amp; API workflow.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Desktop Studio</h3>
+          <p>Local GPU-accelerated CAD analysis, live 2D/3D inspection, custom material palettes, and Cycles rendering.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud API (Beta)</h3>
+          <p>Automated batch DWG/DXF-to-BIM conversion and compliance pre-check pipelines for architectural teams.</p>
+        </div>
+        <div class="card">
+          <h3>Academic &amp; R&amp;D</h3>
+          <p>Developed in Eskişehir with active student &amp; engineering research into hybrid topology + vision-language auditing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <h2>Partner With MimariX</h2>
+          <p style="color: var(--muted); max-width: 560px; margin-top: 6px;">
+            Building in Eskişehir, Turkey (Anadolu University student venture). Reach out for architectural studio pilots, research collaboration, or API access.
+          </p>
+          <p style="margin-top: 14px; font-weight: 600;">
+            Founder: Hasan Hüseyin Sarıoğlu &nbsp;|&nbsp; Contact: <span style="color: #60a5fa;">contact@mimarix.me</span>
+          </p>
+        </div>
+        <a href="mailto:contact@mimarix.me?subject=MimariX%20Early%20Access" class="btn btn-primary">Email Us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 MimariX. Automated 2D CAD to 3D BIM Reconstruction Software. Eskişehir, Turkey.
+    </div>
+  </footer>
+</body>
+</html>
